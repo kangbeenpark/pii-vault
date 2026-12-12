@@ -4,6 +4,8 @@ A local privacy layer for small social service organizations that want to use AI
 
 pii-vault replaces personal information in files and chat with tokens such as `[인물001]` before anything reaches the model. The token table stays on the organization's own computer, and the model's answer is restored to the original values there.
 
+Demo (48 s, fabricated data): [demo/pii-vault-demo.mp4](demo/pii-vault-demo.mp4)
+
 Status: v0.3.0, working prototype. Tested on macOS with fabricated data only. Windows has not been tested yet.
 
 ## What it does
