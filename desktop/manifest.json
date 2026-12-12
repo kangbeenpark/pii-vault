@@ -1,0 +1,106 @@
+{
+  "manifest_version": "0.2",
+  "name": "pii-vault",
+  "display_name": "개인정보 금고",
+  "version": "0.3.0",
+  "description": "상담기록, 신청서, 메일의 이름, 연락처, 주민번호를 가명으로 바꿔 Claude에 보내고, 결과는 내 컴퓨터에서 원래 값으로 되돌립니다.",
+  "long_description": "실제 자료는 내 컴퓨터의 금고 폴더 안 개인정보_원본에 넣습니다. Claude는 가명으로 바뀐 자료만 읽고, 원래 값과 가명의 대응표는 내 컴퓨터에만 남습니다. 결과물은 내 컴퓨터에서 원래 이름으로 되돌립니다. 구글 시트, Gmail 연결은 gws가 설치된 경우에만 씁니다.",
+  "author": {
+    "name": "4242Lab"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/server.js"
+      ],
+      "env": {
+        "PII_VAULT_DIR": "${user_config.vault_dir}"
+      }
+    }
+  },
+  "user_config": {
+    "vault_dir": {
+      "type": "directory",
+      "title": "금고 폴더",
+      "description": "실제 자료를 둘 폴더를 고르세요. 이 안에 개인정보_원본, 가명자료 같은 폴더가 만들어집니다.",
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "vault_start",
+      "description": "금고 폴더 만들기"
+    },
+    {
+      "name": "vault_mask",
+      "description": "원본 자료를 가명으로 바꾸기"
+    },
+    {
+      "name": "vault_list",
+      "description": "가명자료, 결과 파일 목록"
+    },
+    {
+      "name": "vault_read",
+      "description": "가명자료 읽기"
+    },
+    {
+      "name": "vault_read_file",
+      "description": "아무 폴더의 파일을 가명본으로 읽기"
+    },
+    {
+      "name": "vault_save_result",
+      "description": "결과 저장 (가명 그대로)"
+    },
+    {
+      "name": "vault_restore",
+      "description": "결과를 원래 값으로 되돌리기"
+    },
+    {
+      "name": "vault_import_sheet",
+      "description": "구글 시트 가져와 가명 처리"
+    },
+    {
+      "name": "vault_import_gmail",
+      "description": "Gmail 가져와 가명 처리"
+    },
+    {
+      "name": "vault_upload_sheet",
+      "description": "되돌려서 구글 시트에 쓰기"
+    },
+    {
+      "name": "vault_create_drafts",
+      "description": "되돌려서 Gmail 초안 만들기"
+    },
+    {
+      "name": "vault_status",
+      "description": "금고 상태 점검"
+    },
+    {
+      "name": "vault_open_folder",
+      "description": "금고 폴더 열기"
+    },
+    {
+      "name": "vault_finish",
+      "description": "작업 마치고 원본, 대응표 지우기"
+    }
+  ],
+  "keywords": [
+    "개인정보",
+    "가명처리",
+    "privacy",
+    "복지"
+  ],
+  "license": "MPL-2.0",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

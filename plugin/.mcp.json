@@ -1,0 +1,6 @@
+{
+  "pii-vault": {
+    "command": "node",
+    "args": ["${CLAUDE_PLUGIN_ROOT}/server/server.js"]
+  }
+}
