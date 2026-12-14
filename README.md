@@ -38,8 +38,11 @@ Then run `/pii-vault:금고-시작` in a working folder. The macOS and Windows i
 
 ```
 node test/run.js   # 70 cases, fabricated data in samples/
+node test/eval.js  # detection rate on 16 hard cases (missed values, wrongly removed values)
 sh build.sh        # tests, then dist/개인정보금고_v<version>.zip
 ```
+
+`test/eval.js` measures how much the engine catches rather than pass/fail. Current result: 11 of 12 values masked (92%), 8 of 8 non-personal values kept (100%). Known gap: a name written without an honorific or particle cue (e.g. "어제 김서연과 통화") is not detected.
 
 All names, numbers and records in `samples/` and `test/` are fabricated.
 
